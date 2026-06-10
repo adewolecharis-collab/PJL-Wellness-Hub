@@ -12,6 +12,12 @@ android/captures/
 # Keystore
 android/release-keystore.jks
 release-keystore.jks
+android/app/release.keystore
+android/keystore/
+
+# Signed APK artifacts
+android/app-release-signed.apk
+android/app-release-signed.apk.idsig
 
 # OS files
 .DS_Store
