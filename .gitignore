@@ -1,0 +1,21 @@
+# Android build artifacts
+android/.gradle/
+android/app/build/
+android/build/
+android/.idea/
+android/local.properties
+android/captures/
+
+# Java build
+**/build/
+
+# Keystore
+android/release-keystore.jks
+release-keystore.jks
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

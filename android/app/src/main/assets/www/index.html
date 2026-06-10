@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PJL Wellness Hub - Personalized wellness recommendations">
+    <title>PJL Wellness Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🌿 PJL Wellness Hub 💚</h1>
+                <p class="tagline">Your Personal Wellness Guide</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Welcome Screen -->
+            <section id="welcome-screen" class="screen active">
+                <div class="welcome-box">
+                    <h2>Welcome to PJL Wellness Hub! ✨</h2>
+                    <p>Discover personalized wellness tips and product recommendations tailored just for you.</p>
+                    <div class="welcome-icons">
+                        <span class="icon-large">🌟</span>
+                        <span class="icon-large">💪</span>
+                        <span class="icon-large">🧘</span>
+                    </div>
+                    <p class="description">Take a quick 7-question wellness quiz to get started.</p>
+                    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz 🚀</button>
+                    <button class="btn btn-secondary" onclick="viewPreviousResults()">View Previous Results</button>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quiz-screen" class="screen">
+                <div class="quiz-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text"><span id="current-q">1</span> of 7</p>
+
+                    <div id="quiz-content"></div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="previousQuestion()" id="prev-btn" style="display:none;">← Back</button>
+                        <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Next →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="results-screen" class="screen">
+                <div class="results-container">
+                    <h2>🎉 Your Personalized Wellness Plan</h2>
+                    
+                    <div class="tips-section">
+                        <h3>💡 Wellness Tips for You</h3>
+                        <div id="tips-list"></div>
+                    </div>
+
+                    <div class="products-section">
+                        <h3>🛍️ Recommended Products</h3>
+                        <div id="products-list"></div>
+                    </div>
+
+                    <div class="contact-section">
+                        <h3>📞 Order & Contact Info</h3>
+                        <div class="contact-box">
+                            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                            <p><strong>WhatsApp:</strong> +1 (555) 123-4567</p>
+                            <p class="note">Save these numbers to reach out for more information!</p>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="shareResults()">📤 Share My Results</button>
+                        <button class="btn btn-secondary" onclick="retakeQuiz()">🔄 Retake Quiz</button>
+                        <button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 PJL Wellness Hub. All rights reserved.</p>
+            <p class="footer-note">Your wellness journey matters to us ✨</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
