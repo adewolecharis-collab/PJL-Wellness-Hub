@@ -52,35 +52,35 @@ const productDatabase = {
             description: "Premium stem cell therapy supplement",
             benefits: ["Cell regeneration", "Energy boost", "Anti-aging", "Immune support"],
             icon: "💚",
-            tags: ["energy", "vitality", "anti-aging"]
+            tags: ["energy", "vitality", "anti-aging", "all-in-one"]
         },
         {
             name: "SuperLife Colon Care",
             description: "Advanced digestive and colon health formula",
             benefits: ["Digestive health", "Toxin removal", "Gut support", "Better digestion"],
             icon: "🌿",
-            tags: ["digestive", "digestive-issues"]
+            tags: ["digestive", "digestive-issues", "gutsupport", "liquid"]
         },
         {
             name: "SuperLife Joint Complex",
             description: "Complete joint and bone support supplement",
             benefits: ["Joint flexibility", "Pain relief", "Bone strength", "Mobility"],
             icon: "💪",
-            tags: ["joint-pain", "active"]
+            tags: ["joint-pain", "active", "capsules"]
         },
         {
             name: "SuperLife Energy Plus",
             description: "All-natural energy and stamina formula",
             benefits: ["Energy boost", "Stamina", "Mental focus", "Physical performance"],
             icon: "⚡",
-            tags: ["energy", "low-energy", "mental-clarity"]
+            tags: ["energy", "low-energy", "mental-clarity", "liquid"]
         },
         {
             name: "SuperLife Immune Guard",
             description: "Comprehensive immune system support",
             benefits: ["Immune strength", "Antioxidant protection", "Seasonal support"],
             icon: "🛡️",
-            tags: ["immune", "stress"]
+            tags: ["immune", "stress", "capsules"]
         }
     ],
     secondary: [
@@ -257,9 +257,31 @@ function updateButtons() {
 
 // ===== Results & Recommendations =====
 function showResults() {
+    renderAnswersSummary();
     generateRecommendations();
     saveQuizResults();
     showScreen('results-screen');
+}
+
+function renderAnswersSummary() {
+    const summaryContainer = document.getElementById('answers-summary');
+    const labels = {
+        1: 'Age group',
+        2: 'Health goals',
+        3: 'Routine',
+        4: 'Health concerns',
+        5: 'Supplement use',
+        6: 'Product preference',
+        7: 'Shopping for'
+    };
+
+    const items = quizQuestions.map(question => {
+        const value = userAnswers[question.id];
+        const display = Array.isArray(value) ? value.join(', ') : value || 'Not answered';
+        return `<div class="answer-item"><strong>${labels[question.id]}:</strong> ${display}</div>`;
+    });
+
+    summaryContainer.innerHTML = items.join('');
 }
 
 function generateRecommendations() {
@@ -297,25 +319,36 @@ function generateRecommendations() {
     // Score products based on answers
     productDatabase.primary.forEach(product => {
         let score = 0;
+        const candidate = { ...product };
         
         // Check tags against concerns
         concerns.forEach(concern => {
             const tag = concern.toLowerCase().replace(/\s+/g, '-');
-            if (product.tags.includes(tag)) score += 3;
+            if (candidate.tags.includes(tag)) score += 3;
         });
         
         // Check tags against goals
         goals_array.forEach(goal => {
             const tag = goal.toLowerCase().replace(/\s+/g, '-');
-            if (product.tags.includes(tag)) score += 2;
+            if (candidate.tags.includes(tag)) score += 2;
         });
         
-        // Activity level bonus
-        if (activityLevel.includes('active') && product.tags.includes('energy')) score += 1;
+        // Activity level bonus for energy support when active
+        if (activityLevel.toLowerCase().includes('active') && candidate.tags.includes('energy')) score += 1;
+        
+        // Match preferred product format
+        if (format.toLowerCase().includes('capsules') && candidate.tags.includes('capsules')) score += 1;
+        if (format.toLowerCase().includes('liquid') && candidate.tags.includes('liquid')) score += 1;
+        if (format.toLowerCase().includes('all-in-one') && candidate.tags.includes('all-in-one')) score += 1;
+        
+        // Age or family-specific nudge
+        if (ageGroup.includes('56') || ageGroup.includes('70') || ageGroup.includes('Elderly')) {
+            if (candidate.tags.includes('immune') || candidate.tags.includes('joint-pain')) score += 1;
+        }
         
         if (score > 0) {
-            product.score = score;
-            recommendedProducts.push(product);
+            candidate.score = score;
+            recommendedProducts.push(candidate);
         }
     });
     
@@ -379,11 +412,12 @@ function viewPreviousResults() {
     const results = loadPreviousResults();
     if (results) {
         userAnswers = results.answers || {};
+        renderAnswersSummary();
         generateRecommendations();
         showScreen('results-screen');
-        alert(`Last Quiz Results:\n${new Date(results.timestamp).toLocaleString()}\n\nYour saved recommendations are now shown.`);
+        alert(`Last quiz results from ${new Date(results.timestamp).toLocaleString()} are now shown.`);
     } else {
-        alert('No previous quiz results found. Take a quiz first!');
+        alert('No previous quiz results found. Take the quiz first to save your results.');
     }
 }
 

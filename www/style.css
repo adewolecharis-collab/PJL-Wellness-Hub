@@ -264,6 +264,21 @@ main {
     gap: 6px;
 }
 
+.answers-summary {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #e8f4f8;
+    border: 1px solid #d6eaf8;
+    margin-bottom: 20px;
+}
+
+.answer-item {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
 .contact-box {
     background: #e8f4f8;
     padding: 18px;
