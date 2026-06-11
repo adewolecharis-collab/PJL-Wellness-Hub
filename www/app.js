@@ -426,7 +426,7 @@ function shareResults() {
     const tips = document.getElementById('tips-list').innerText;
     const products = document.getElementById('products-list').innerText;
     
-    const shareText = `🌿 PJL Wellness Hub Results 💚\n\n${tips}\n\n${products}\n\n📞 Contact: +1 (555) 123-4567\n📲 WhatsApp: +1 (555) 123-4567`;
+    const shareText = `🌿 PJL Wellness Hub Results 💚\n\n${tips}\n\n${products}\n\n📞 Contact: +2347032299349\n📲 WhatsApp: +2347032299349`;
     
     // Copy to clipboard
     navigator.clipboard.writeText(shareText).then(() => {
